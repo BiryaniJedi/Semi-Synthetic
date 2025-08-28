@@ -10,11 +10,19 @@
     <h1>Low Cost Semi-Synthetic Training of Embodied AI Models</h1>
     <p>Sanay Daptardar, Jorge Villaverde, Marcin Plichta</p>
     <p>August 20, 2025</p>
+    <a href="semi_synth.pdf">
+    <div class="media-container" style="width: 15%;">
+        <figure>
+            <img src="images/paper_logo.png" alt="paper Logo">
+            <figcaption>Paper</figcaption>
+        </figure>
+    </div>
+    </a>
     <h2>Abstract</h2>
-    <div class="text-container" style="width: 75%;">
+    <div class="text-container" style="width: 65%; border: 2px solid blue;">
       <p>
-        We investigate whether semi‑synthetic teleoperation in Unity can match or outperform fully real teleoperation data for training LeRobot’s ACT policy on the low‑cost SO‑101 arm. We evaluated policies on three distinct real setups (A/B/C) trained on a simple task, and scored each attempt using a −1/0/1 rubric.
-        The semi‑synthetic policy achieved good results on each evaluation setup, whereas real‑data baselines exhibited strong “home‑setup” performance but poor cross‑setup generalization. These results show that semi‑synthetic teleoperation is a practical, low-cost, and robust path to real‑world performance: it accelerates data collection without additional lab time and yields policies that transfer more reliably across visual and geometric shifts than those trained solely on real demos.
+        The collection of training data is a bottleneck in the development of embodied AI. Pure manual data collection is costly and time-consuming, and purely simulated data collection suffers from a lack of fidelity. We investigate a hybrid approach where we have human operators using physical leader arms teleoperationg follower arms in a simulated setup. 
+        Our findings have been that such a hybrid approach could obtain data with a desirable balance between cost and fidelity. Using such data to train a robotic model can be a practical, low-cost, and scalable path to achieve real‑world performance. With simulated enhancement on top of the hybrid data, we were also able to train models that transfer more reliably across visual and geometric shifts than those trained solely on real demo data.
       </p>
     </div>
     
@@ -28,13 +36,58 @@
             <video src="videos/melman_1_hardware.mp4" autoplay loop muted controls type="video/mp4"></video>
         </figure>
     </div>
-    <p>Put hardware section text here</p>
+    <p style="font-size: 12px;">SO-101 arm in action</p>
+    <p>We trained on the SO‑101 arm from <a href="https://huggingface.co/docs/lerobot/so101">Hugging Face</a>. The kit includes two arms, a leader and a follower, each with 6 servos (6 DOF). The leader arm is operated by a human, and the follower arm mirrors those actions. The image below shows the SO-101 leader and follower arms.</p>
     <div class="media-container" style="width: 50%;">
         <figure>
             <img src="images/melman_real_hardware.png" alt="SO-101 arm real hardware">
+            <figcaption>SO-101 arm real hardware</figcaption>
         </figure>
     </div>
-
-    
+    <h3>Simulation</h3>
+    <p>
+      We set up a <a href="https://unity.com/">Unity</a>‑based simulation of the SO‑101 follower arm and implemented teleoperation so that inputs made on the leader arm are copied by the SO‑101 arm in Unity. 
+      We modeled the SO-101 follower arm in Unity using the 3D models provided by LeRobot, ensuring that the simulated follower arm is as accurate as possible to the real one. 
+      The SO-101 model in Unity is shown below in the image below.
+    </p>
+    <div class="media-container" style="width: 50%;">
+        <figure>
+            <img src="images/melman_in_unity.png" alt="SO-101 arm simulated hardware">
+            <figcaption>SO-101 arm in our Unity simulation</figcaption>
+        </figure>
+    </div>
+    <h3>Hypothesis</h3>
+    <div class="text-container" style="width: 65%; border: 2px solid black;">
+      <p>
+        We hypothesize that a hybrid approach of collecting data through teleoperation in a simulated environment can provide a good balance between cost and fidelity. 
+        This approach allows us to leverage the advantages of both real-world and simulated data collection methods, potentially leading to more effective training of embodied AI models.
+      </p>
+    </div>
+    <h3>Experiment</h3>
+    <div class="text-container" style="width: 65%;">
+    <p>
+      We built three similar but not identical real setups, A, B, and C, as well as our Unity simulation setup, to record the required episodes for training the ACT policy for the SO-101 arm. 
+      The three setups all fulfilled the requirements of training the policy. We trained three models on a simple task, picking up a red block and placing it on a target.
+      Two of the models were trained on data collected from real setups, and the third model was trained on data collected from our Unity simulation setup.
+      We evaluated the performance of the three models by evaluating them on all three real setups and seeing how well they learned the task. Videos of the task are shown below.
+    </p>
+    </div>
+      <div class="media-container" style="width: 85%;">
+          <figure>
+              <video src="videos/task_recording_real.mp4" autoplay loop muted controls type="video/mp4"></video>
+              <figcaption>Recording of the task in the real world.</figcaption>
+          </figure>
+          <figure>
+              <video src="videos/task_recording_unity.mp4" autoplay loop muted controls type="video/mp4"></video>
+              <figcaption>Recording of the task in the Unity.</figcaption>
+          </figure>
+    </div>
+    <h3>Results</h3>
+    <div class="text-container" style="width: 65%;">
+      <p>
+        The semi‑synthetic model achieved 70–80% completion across all three physical setups, while the two real‑data models displayed strong home‑setup performance but poor cross‑setup generalization. 
+        Put differently, the semi‑synthetic policy was consistently competent across domain shifts, whereas the real‑data policies tended to overfit to their recording configuration. The full breakdown and numerical results are available to read in the <a href="semi_synth.pdf">paper.</a>
+      </p>
+    </div>
   </body>
 </html>
