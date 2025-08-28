@@ -37,7 +37,9 @@
         </figure>
     </div>
     <p style="font-size: 12px;">SO-101 arm in action</p>
-    <p>We trained on the SO‑101 arm from <a href="https://huggingface.co/docs/lerobot/so101">Hugging Face</a>. The kit includes two arms, a leader and a follower, each with 6 servos (6 DOF). The leader arm is operated by a human, and the follower arm mirrors those actions. The image below shows the SO-101 leader and follower arms.</p>
+    <div class="text-container" style="width: 65%;">
+      <p>We trained on the SO‑101 arm from <a href="https://huggingface.co/docs/lerobot/so101">Hugging Face</a>. The kit includes two arms, a leader and a follower, each with 6 servos (6 DOF). The leader arm is operated by a human, and the follower arm mirrors those actions. The image below shows the SO-101 leader and follower arms.</p>
+    </div>
     <div class="media-container" style="width: 50%;">
         <figure>
             <img src="images/melman_real_hardware.png" alt="SO-101 arm real hardware">
@@ -45,11 +47,13 @@
         </figure>
     </div>
     <h3>Simulation</h3>
-    <p>
-      We set up a <a href="https://unity.com/">Unity</a>‑based simulation of the SO‑101 follower arm and implemented teleoperation so that inputs made on the leader arm are copied by the SO‑101 arm in Unity. 
-      We modeled the SO-101 follower arm in Unity using the 3D models provided by LeRobot, ensuring that the simulated follower arm is as accurate as possible to the real one. 
-      The SO-101 model in Unity is shown below in the image below.
-    </p>
+    <div class="text-container" style="width: 65%;">
+      <p>
+        We set up a <a href="https://unity.com/">Unity</a>‑based simulation of the SO‑101 follower arm and implemented teleoperation so that inputs made on the leader arm are copied by the SO‑101 arm in Unity. 
+        We modeled the SO-101 follower arm in Unity using the 3D models provided by LeRobot, ensuring that the simulated follower arm is as accurate as possible to the real one. 
+        The SO-101 model in Unity is shown below in the image below.
+      </p>
+    </div>
     <div class="media-container" style="width: 50%;">
         <figure>
             <img src="images/melman_in_unity.png" alt="SO-101 arm simulated hardware">
@@ -72,7 +76,7 @@
       We evaluated the performance of the three models by evaluating them on all three real setups and seeing how well they learned the task. Videos of the task are shown below.
     </p>
     </div>
-      <div class="media-container" style="width: 85%;">
+      <div class="media-container" style="width: 75%;">
           <figure>
               <video src="videos/task_recording_real.mp4" autoplay loop muted controls type="video/mp4"></video>
               <figcaption>Recording of the task in the real world.</figcaption>
